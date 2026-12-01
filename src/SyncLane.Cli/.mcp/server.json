@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ferhatblnk/synclane",
+  "title": "SyncLane",
+  "description": "Turns a working curl into a SyncLane sync recipe for .NET and tests it for two pages, no database.",
+  "version": "0.11.0",
+  "websiteUrl": "https://github.com/ferhatblnk/synclane/blob/main/docs/ai.md",
+  "repository": {
+    "url": "https://github.com/ferhatblnk/synclane",
+    "source": "github",
+    "subfolder": "src/SyncLane.Cli"
+  },
+  "packages": [
+    {
+      "registryType": "nuget",
+      "registryBaseUrl": "https://api.nuget.org",
+      "identifier": "SyncLane.Cli",
+      "version": "0.11.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": []
+    }
+  ]
+}

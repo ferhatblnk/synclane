@@ -5,6 +5,8 @@
     <RootNamespace>SyncLane.Cli</RootNamespace>
     <AssemblyName>SyncLane.Cli</AssemblyName>
     <PackAsTool>true</PackAsTool>
+    <!-- Both a tool and an MCP server: dotnet tool install keeps working, and nuget.org lists it with MCP servers. -->
+    <PackageType>McpServer</PackageType>
     <ToolCommandName>synclane</ToolCommandName>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <IsPackable>true</IsPackable>
@@ -32,6 +34,8 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <!-- Marks the package as an MCP server on nuget.org, and is what the MCP Registry lists (D77). -->
+    <None Include=".mcp\server.json" Pack="true" PackagePath=".mcp" />
     <None Include="..\..\NOTICE" Pack="true" PackagePath="\" />
     <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="SyncLane.Tests" />

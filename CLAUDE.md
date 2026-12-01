@@ -18,6 +18,8 @@ Run the PostgreSQL tests before calling any change to storage, running or the pu
 
 `docs/schema.sql` is generated. After adding a migration, regenerate it from `SyncLaneSchema.Script()`; `OptionsTests` fails until you do.
 
+`src/SyncLane.Cli/.mcp/server.json` names the version twice, as the MCP Registry needs it. When `Directory.Build.props` changes version, change both; `ConventionTests` fails until you do.
+
 `schemas/recipe.schema.json` is generated from the recipe types and their XML comments. After changing a recipe type or its comments, run `SYNCLANE_WRITE_SCHEMA=1 dotnet test --filter "FullyQualifiedName~RecipeSchemaTests"` and build again; `RecipeSchemaTests` fails until you do.
 
 ## Layout
