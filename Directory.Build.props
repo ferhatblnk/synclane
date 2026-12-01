@@ -16,9 +16,9 @@
     <Authors>The SyncLane Authors</Authors>
     <Copyright>Copyright The SyncLane Authors</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/ferhatblnk/synclane</PackageProjectUrl>
-    <PackageReleaseNotes>https://github.com/ferhatblnk/synclane/blob/main/CHANGELOG.md</PackageReleaseNotes>
-    <RepositoryUrl>https://github.com/ferhatblnk/synclane</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/synclane-dev/synclane</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/synclane-dev/synclane/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/synclane-dev/synclane</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <PackageIcon>icon.png</PackageIcon>

@@ -2,7 +2,7 @@
 
 # SyncLane
 
-[![CI](https://github.com/ferhatblnk/synclane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ferhatblnk/synclane/actions/workflows/ci.yml)
+[![CI](https://github.com/synclane-dev/synclane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/synclane-dev/synclane/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Tested on PostgreSQL 14 to 18](https://img.shields.io/badge/tested%20on-PostgreSQL%2014%E2%80%9318-336791.svg)](.github/workflows/ci.yml)
@@ -11,11 +11,11 @@
 
 If your application pulls orders, products or anything else from an external API for many accounts, it needs the same things every time: load two years of history in slices, pick up what is new every few minutes, continue after a crash instead of starting over, back off when the other side says "slow down", never hit one account's limit from two workers at once, and send data back in order. SyncLane is a .NET library that does exactly that, inside your process, with no dependency beyond Npgsql and the `Microsoft.Extensions` abstractions.
 
-![SyncLane's architecture: the PostgreSQL schema with the jobs table and the indexes that carry the guarantees; the planner, lease, page loop, failure policy, rate budgets, change feed, instances and monitor inside your application; the recipe pipeline of SyncLane.Http; their APIs and your tables; and what it promises.](https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/images/architecture.png)
+![SyncLane's architecture: the PostgreSQL schema with the jobs table and the indexes that carry the guarantees; the planner, lease, page loop, failure policy, rate budgets, change feed, instances and monitor inside your application; the recipe pipeline of SyncLane.Http; their APIs and your tables; and what it promises.](https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/images/architecture.png)
 
 How a job runs, from the planner to a saved cursor and every way back when something fails ([How it works](docs/how-it-works.md) says it in words):
 
-![How a job runs: plan, take, run a page, save the cursor and complete; a failed page waits and continues from its cursor, steps aside after the fifth try and waits for an operator after one more; a worker that stops hands its job back, one that dies loses it to another slot when the lease runs out; and a 429 pauses the account's budget for every instance.](https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/images/how-it-works.png)
+![How a job runs: plan, take, run a page, save the cursor and complete; a failed page waits and continues from its cursor, steps aside after the fifth try and waits for an operator after one more; a worker that stops hands its job back, one that dies loses it to another slot when the lease runs out; and a 429 pauses the account's budget for every instance.](https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/images/how-it-works.png)
 
 ## Why
 
@@ -166,7 +166,7 @@ Every operator call is logged with who and why, and is also on HTTP with `SyncLa
 
 ## Read on
 
-The same pages, as a website: [ferhatblnk.github.io/synclane](https://ferhatblnk.github.io/synclane/).
+The same pages, as a website: [synclane-dev.github.io/synclane](https://synclane-dev.github.io/synclane/).
 
 | | |
 | --- | --- |

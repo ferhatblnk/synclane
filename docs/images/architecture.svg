@@ -232,7 +232,7 @@
 <text x="1343" y="1035" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#334155" text-anchor="start">logged, no telemetry home</text>
 <line x1="44" y1="1100" x2="1556" y2="1100" stroke="#e2e8f0"/>
 <text x="44" y="1126" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="500" fill="#475569" text-anchor="start">SyncLane · SyncLane.Http · SyncLane.AspNetCore · SyncLane.Cli</text>
-<text x="1556" y="1126" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#64748b" text-anchor="end">.NET 10 · PostgreSQL 14–18 · github.com/ferhatblnk/synclane</text>
+<text x="1556" y="1126" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" font-weight="400" fill="#64748b" text-anchor="end">.NET 10 · PostgreSQL 14–18 · github.com/synclane-dev/synclane</text>
 <line x1="1230" y1="284" x2="1230" y2="291" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#m-indigo)"/>
 <line x1="1230" y1="358" x2="1230" y2="365" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#m-indigo)"/>
 <line x1="1230" y1="432" x2="1230" y2="439" stroke="#4f46e5" stroke-width="1.6" marker-end="url(#m-indigo)"/>

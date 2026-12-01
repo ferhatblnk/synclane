@@ -2,11 +2,11 @@
 
 > SyncLane is a .NET library that runs sync jobs against other people's APIs from one PostgreSQL table: it plans what each connected account needs (history in slices, then periodic refreshes), runs it page by page with leases and retries, keeps to each API's rate limit across every instance, and saves a cursor after every page so nothing is lost on a crash. Instead of a hand-written handler, a job can run a recipe: a JSON file (`.jsonc`) that says how to read one API resource, page by page, into a destination.
 
-Every page listed under Docs and Running it, in one file: [llms-full.txt](https://raw.githubusercontent.com/ferhatblnk/synclane/main/llms-full.txt). The same pages as a website: https://ferhatblnk.github.io/synclane/, with this file at https://ferhatblnk.github.io/synclane/llms.txt.
+Every page listed under Docs and Running it, in one file: [llms-full.txt](https://raw.githubusercontent.com/synclane-dev/synclane/main/llms-full.txt). The same pages as a website: https://synclane-dev.github.io/synclane/, with this file at https://synclane-dev.github.io/synclane/llms.txt.
 
 Notes for writing recipes:
 
-- Start from a curl that works. `synclane init` (the `SyncLane.Cli` tool) sends it once and writes a draft with a comment beside every guess; `synclane test` runs a recipe for two pages without a database and reports structure, never data. `synclane mcp` gives an AI assistant the same as tools; with the .NET 10 SDK it runs without installing as `dnx SyncLane.Cli --yes mcp`, and it is listed in the MCP Registry as `io.github.ferhatblnk/synclane`.
+- Start from a curl that works. `synclane init` (the `SyncLane.Cli` tool) sends it once and writes a draft with a comment beside every guess; `synclane test` runs a recipe for two pages without a database and reports structure, never data. `synclane mcp` gives an AI assistant the same as tools; with the .NET 10 SDK it runs without installing as `dnx SyncLane.Cli --yes mcp`, and it is listed in the MCP Registry as `io.github.synclane-dev/synclane`.
 - A recipe never holds a credential. It names one (`"auth": { "type": "bearer", "credential": "example-shop" }`); the application's credential store, or an environment variable when testing, supplies the value. Never write a token, key or password into a recipe, a curl you suggest, or a reply.
 - Every field is described in the JSON Schema; put `"$schema"` at the top of a recipe for completion in an editor.
 - Requests go only to the host a recipe names, or to one of the hosts it lists in `request.hosts` when the host is made from the owner's values; redirects are not followed. Values an account needs besides its key (a marketplace, a region) come from the owner as `{{owner.<value>}}`; `{{request.id}}` is a new UUID per request.
@@ -15,7 +15,7 @@ Notes for writing recipes:
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/integrating.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/integrating.md
 
 # Integrating SyncLane into an application
 
@@ -652,7 +652,7 @@ The gates of [section 5](#5-prove-it), shorter: the project's tests pass unchang
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/recipes.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/recipes.md
 
 # Recipes
 
@@ -742,7 +742,7 @@ The command is the `SyncLane.Cli` tool: `dotnet tool install --global SyncLane.C
 
 ```jsonc
 {
-  "$schema": "https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json",
+  "$schema": "https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json",
   "name": "example-shop/orders",
   "request": {
     "method": "GET",
@@ -1309,12 +1309,12 @@ Every error code is listed in [errors.md](errors.md#the-http-source).
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json
 
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json",
+  "$id": "https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json",
   "title": "SyncLane HTTP recipe",
   "description": "How to fetch one job type over HTTP: the request, where the records are in the answer and how the job\u0027s window is written. Build it in code or load it from JSON with String); the format is described in docs/recipes.md.",
   "type": "object",
@@ -1631,7 +1631,7 @@ Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recip
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/ai.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/ai.md
 
 # Writing recipes with an AI assistant
 
@@ -1644,7 +1644,7 @@ The assistant runs where it already runs, with your own account. SyncLane calls 
 
 ## Setting it up
 
-`synclane mcp` is listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.ferhatblnk/synclane`, and on nuget.org among [MCP servers](https://www.nuget.org/packages?packagetype=mcpserver), whose page for `SyncLane.Cli` gives the settings for VS Code and Visual Studio. With the .NET 10 SDK nothing needs installing: `dnx` fetches the package when the assistant starts it.
+`synclane mcp` is listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.synclane-dev/synclane`, and on nuget.org among [MCP servers](https://www.nuget.org/packages?packagetype=mcpserver), whose page for `SyncLane.Cli` gives the settings for VS Code and Visual Studio. With the .NET 10 SDK nothing needs installing: `dnx` fetches the package when the assistant starts it.
 
 ```json
 {
@@ -1734,7 +1734,7 @@ Any assistant can write a recipe from [`llms.txt`](../llms.txt) and the guide al
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/errors.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/errors.md
 
 # Error codes
 
@@ -1918,9 +1918,9 @@ Codes of `SyncLane.AspNetCore`. They come back as problem details, with the code
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/src/SyncLane.Cli/README.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/src/SyncLane.Cli/README.md
 
-<!-- mcp-name: io.github.ferhatblnk/synclane -->
+<!-- mcp-name: io.github.synclane-dev/synclane -->
 
 # synclane
 
@@ -1970,27 +1970,27 @@ Credentials come from environment variables such as `SYNCLANE_EXAMPLE_SHOP_TOKEN
 { "mcpServers": { "synclane": { "command": "synclane", "args": ["mcp"] } } }
 ```
 
-With the .NET 10 SDK it runs without installing anything, as `"command": "dnx", "args": ["SyncLane.Cli", "--yes", "mcp"]`. It is listed in the MCP Registry as `io.github.ferhatblnk/synclane`, and the "MCP Server" tab of this page gives the settings for VS Code and Visual Studio.
+With the .NET 10 SDK it runs without installing anything, as `"command": "dnx", "args": ["SyncLane.Cli", "--yes", "mcp"]`. It is listed in the MCP Registry as `io.github.synclane-dev/synclane`, and the "MCP Server" tab of this page gives the settings for VS Code and Visual Studio.
 
-It runs on your machine with your own assistant: no AI service is called and no port is opened. The tools work only in the folder the server starts in (or `--folder`), and return what the commands print: structure, never data or credentials. Write a token as `$NAME` in the curl and set the variable in the server's environment, so it never enters the conversation. Setup for several assistants: [docs/ai.md](https://github.com/ferhatblnk/synclane/blob/main/docs/ai.md).
+It runs on your machine with your own assistant: no AI service is called and no port is opened. The tools work only in the folder the server starts in (or `--folder`), and return what the commands print: structure, never data or credentials. Write a token as `$NAME` in the curl and set the variable in the server's environment, so it never enters the conversation. Setup for several assistants: [docs/ai.md](https://github.com/synclane-dev/synclane/blob/main/docs/ai.md).
 
 ## More
 
-- Recipes, credentials and every option: [docs/recipes.md](https://github.com/ferhatblnk/synclane/blob/main/docs/recipes.md)
-- For AI assistants: [llms.txt](https://github.com/ferhatblnk/synclane/blob/main/llms.txt)
-- Error codes `SL6xxx`: [docs/errors.md](https://github.com/ferhatblnk/synclane/blob/main/docs/errors.md#the-synclane-command)
+- Recipes, credentials and every option: [docs/recipes.md](https://github.com/synclane-dev/synclane/blob/main/docs/recipes.md)
+- For AI assistants: [llms.txt](https://github.com/synclane-dev/synclane/blob/main/llms.txt)
+- Error codes `SL6xxx`: [docs/errors.md](https://github.com/synclane-dev/synclane/blob/main/docs/errors.md#the-synclane-command)
 - The library the recipes run in: [SyncLane](https://www.nuget.org/packages/SyncLane)
 
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/README.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/README.md
 
 <p align="center"><img src="assets/icon.png" width="112" alt="SyncLane"></p>
 
 # SyncLane
 
-[![CI](https://github.com/ferhatblnk/synclane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ferhatblnk/synclane/actions/workflows/ci.yml)
+[![CI](https://github.com/synclane-dev/synclane/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/synclane-dev/synclane/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Tested on PostgreSQL 14 to 18](https://img.shields.io/badge/tested%20on-PostgreSQL%2014%E2%80%9318-336791.svg)](.github/workflows/ci.yml)
@@ -1999,11 +1999,11 @@ Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/README.md
 
 If your application pulls orders, products or anything else from an external API for many accounts, it needs the same things every time: load two years of history in slices, pick up what is new every few minutes, continue after a crash instead of starting over, back off when the other side says "slow down", never hit one account's limit from two workers at once, and send data back in order. SyncLane is a .NET library that does exactly that, inside your process, with no dependency beyond Npgsql and the `Microsoft.Extensions` abstractions.
 
-![SyncLane's architecture: the PostgreSQL schema with the jobs table and the indexes that carry the guarantees; the planner, lease, page loop, failure policy, rate budgets, change feed, instances and monitor inside your application; the recipe pipeline of SyncLane.Http; their APIs and your tables; and what it promises.](https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/images/architecture.png)
+![SyncLane's architecture: the PostgreSQL schema with the jobs table and the indexes that carry the guarantees; the planner, lease, page loop, failure policy, rate budgets, change feed, instances and monitor inside your application; the recipe pipeline of SyncLane.Http; their APIs and your tables; and what it promises.](https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/images/architecture.png)
 
 How a job runs, from the planner to a saved cursor and every way back when something fails ([How it works](docs/how-it-works.md) says it in words):
 
-![How a job runs: plan, take, run a page, save the cursor and complete; a failed page waits and continues from its cursor, steps aside after the fifth try and waits for an operator after one more; a worker that stops hands its job back, one that dies loses it to another slot when the lease runs out; and a 429 pauses the account's budget for every instance.](https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/images/how-it-works.png)
+![How a job runs: plan, take, run a page, save the cursor and complete; a failed page waits and continues from its cursor, steps aside after the fifth try and waits for an operator after one more; a worker that stops hands its job back, one that dies loses it to another slot when the lease runs out; and a 429 pauses the account's budget for every instance.](https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/images/how-it-works.png)
 
 ## Why
 
@@ -2154,7 +2154,7 @@ Every operator call is logged with who and why, and is also on HTTP with `SyncLa
 
 ## Read on
 
-The same pages, as a website: [ferhatblnk.github.io/synclane](https://ferhatblnk.github.io/synclane/).
+The same pages, as a website: [synclane-dev.github.io/synclane](https://synclane-dev.github.io/synclane/).
 
 | | |
 | --- | --- |
@@ -2208,7 +2208,7 @@ SyncLane is an independent open-source project. It is not affiliated with, endor
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/jobs.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/jobs.md
 
 # Working with jobs from your code
 
@@ -2322,7 +2322,7 @@ if (response.StatusCode == HttpStatusCode.TooManyRequests)
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/configuration.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/configuration.md
 
 # Configuration
 
@@ -2387,7 +2387,7 @@ builder.Services.AddSyncLane(builder.Configuration.GetSection("SyncLane"), lane 
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/how-it-works.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/how-it-works.md
 
 # How it works
 
@@ -2651,7 +2651,7 @@ Since then a lane is closed as long as it has a row in `running`, whatever its l
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/planning.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/planning.md
 
 # Planning
 
@@ -2782,7 +2782,7 @@ And the window of a recurring job is derived from the jobs table (where coverage
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/operations.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/operations.md
 
 # Operations
 
@@ -3204,7 +3204,7 @@ With `CreateSchema` off SyncLane never changes the database. It checks at start-
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/production-trial.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/production-trial.md
 
 # Production trial
 
@@ -3271,7 +3271,7 @@ Any of these is a bug in the core. Fix it, add a test that reproduces it, and re
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/monitoring.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/monitoring.md
 
 # Watching it run
 
@@ -3366,7 +3366,7 @@ app.MapHealthChecks("/health");
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/src/SyncLane.AspNetCore/README.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/src/SyncLane.AspNetCore/README.md
 
 # SyncLane.AspNetCore
 
@@ -3414,12 +3414,12 @@ Safe by default:
 
 The stream needs `LISTEN`, which a pooler in transaction mode cannot carry: set `ListenConnectionString` to the server itself.
 
-More: [the monitor](https://github.com/ferhatblnk/synclane/blob/main/docs/monitoring.md), [error codes](https://github.com/ferhatblnk/synclane/blob/main/docs/errors.md).
+More: [the monitor](https://github.com/synclane-dev/synclane/blob/main/docs/monitoring.md), [error codes](https://github.com/synclane-dev/synclane/blob/main/docs/errors.md).
 
 
 ---
 
-Source: https://raw.githubusercontent.com/ferhatblnk/synclane/main/docs/demo.md
+Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/docs/demo.md
 
 # The demo
 

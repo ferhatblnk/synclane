@@ -13,7 +13,7 @@ import re
 import shutil
 import sys
 
-GITHUB = "https://github.com/ferhatblnk/synclane/blob/main/"
+GITHUB = "https://github.com/synclane-dev/synclane/blob/main/"
 FOLDERS = ["docs", "schemas", "assets"]
 FILES = ["README.md", "ARCHITECTURE.md", "CHANGELOG.md", "SECURITY.md", "llms.txt", "llms-full.txt",
          "src/SyncLane.Cli/README.md", "src/SyncLane.AspNetCore/README.md"]
