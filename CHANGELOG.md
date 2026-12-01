@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Fixed
+
+- The MCP Registry refused `synclane mcp` 0.12.0: `.mcp/server.json` named nuget.org as `https://api.nuget.org`, and the registry takes only the service index, `https://api.nuget.org/v3/index.json`. Listing it now runs as a workflow of its own, "MCP Registry", which the release calls and which can be run again by hand, so a fix does not need a new version.
+
 ## [0.12.0] - 2026-12-01
 
 SyncLane can be found where AI assistants and editors look: `synclane mcp` is an MCP server package on nuget.org and is listed in the MCP Registry, `llms-full.txt` gives every page in one file, and Context7 has a configuration to read the repository by. No changes to the libraries.
