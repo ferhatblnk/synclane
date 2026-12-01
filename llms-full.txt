@@ -1994,6 +1994,7 @@ Source: https://raw.githubusercontent.com/synclane-dev/synclane/main/README.md
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![.NET 10](https://img.shields.io/badge/.NET-10-512BD4.svg)](https://dotnet.microsoft.com/)
 [![Tested on PostgreSQL 14 to 18](https://img.shields.io/badge/tested%20on-PostgreSQL%2014%E2%80%9318-336791.svg)](.github/workflows/ci.yml)
+[![SyncLane MCP server on Glama](https://glama.ai/mcp/servers/synclane-dev/synclane/badges/score.svg)](https://glama.ai/mcp/servers/synclane-dev/synclane)
 
 **Sync jobs against other people's APIs, from one PostgreSQL table you own.** Every job is a row: its window, its cursor, its attempts, its error.
 
