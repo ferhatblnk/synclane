@@ -1,6 +1,6 @@
 name: Docs site
 
-# Publishes the documentation as it is on main to https://ferhatblnk.github.io/synclane/, with llms.txt and
+# Publishes the documentation as it is on main to https://synclane-dev.github.io/synclane/, with llms.txt and
 # llms-full.txt at its root, so search engines and assistants that search the web find it. Pull requests only build it.
 
 on:

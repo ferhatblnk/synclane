@@ -94,7 +94,7 @@ internal sealed record RecipeDraft(HttpRecipe Recipe, IReadOnlyList<string> Note
 
         var recipe = new HttpRecipe
         {
-            Schema = "https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json",
+            Schema = "https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json",
             Name = $"{credential}/{Resource(uri)}",
             Request = new HttpRecipeRequest
             {

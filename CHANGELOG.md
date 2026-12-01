@@ -6,7 +6,11 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Added
 
-- The documentation is a website, [ferhatblnk.github.io/synclane](https://ferhatblnk.github.io/synclane/), published from main with every change, with `llms.txt` and `llms-full.txt` at its root, so search engines and assistants that search the web find it.
+- The documentation is a website, [synclane-dev.github.io/synclane](https://synclane-dev.github.io/synclane/), published from main with every change, with `llms.txt` and `llms-full.txt` at its root, so search engines and assistants that search the web find it.
+
+### Changed
+
+- The repository moved to the `synclane-dev` organization: [github.com/synclane-dev/synclane](https://github.com/synclane-dev/synclane). GitHub sends the old addresses there, including the `$schema` of recipes written before. The packages, their names and their owner on nuget.org are the same. `synclane init` writes the new address, the packages link to it, and `synclane mcp` is listed in the MCP Registry as `io.github.synclane-dev/synclane`; the entry under the old name stays until it is marked deprecated.
 
 ### Fixed
 

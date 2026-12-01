@@ -165,7 +165,7 @@ public partial class RecipeSchemaTests
 
         var root = (JsonObject)JsonSchemaExporter.GetJsonSchemaAsNode(RecipeJson.Default.HttpRecipe, options);
         root.Insert(0, "$schema", "https://json-schema.org/draft/2020-12/schema");
-        root.Insert(1, "$id", "https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json");
+        root.Insert(1, "$id", "https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json");
         root.Insert(2, "title", "SyncLane HTTP recipe");
         return root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }).ReplaceLineEndings("\n") + "\n";
     }

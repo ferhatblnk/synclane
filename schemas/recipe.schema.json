@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/ferhatblnk/synclane/main/schemas/recipe.schema.json",
+  "$id": "https://raw.githubusercontent.com/synclane-dev/synclane/main/schemas/recipe.schema.json",
   "title": "SyncLane HTTP recipe",
   "description": "How to fetch one job type over HTTP: the request, where the records are in the answer and how the job\u0027s window is written. Build it in code or load it from JSON with String); the format is described in docs/recipes.md.",
   "type": "object",

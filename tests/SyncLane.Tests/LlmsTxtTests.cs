@@ -5,7 +5,7 @@ namespace SyncLane.Tests;
 /// <summary>llms.txt is what an AI assistant reads first; a link that leads nowhere or a guide it leaves out misleads it.</summary>
 public partial class LlmsTxtTests
 {
-    private const string Raw = "https://raw.githubusercontent.com/ferhatblnk/synclane/main/";
+    private const string Raw = "https://raw.githubusercontent.com/synclane-dev/synclane/main/";
 
     [Fact]
     public void Every_link_in_llms_txt_leads_to_a_file_in_the_repository()

@@ -1,4 +1,4 @@
-<!-- mcp-name: io.github.ferhatblnk/synclane -->
+<!-- mcp-name: io.github.synclane-dev/synclane -->
 
 # synclane
 
@@ -48,13 +48,13 @@ Credentials come from environment variables such as `SYNCLANE_EXAMPLE_SHOP_TOKEN
 { "mcpServers": { "synclane": { "command": "synclane", "args": ["mcp"] } } }
 ```
 
-With the .NET 10 SDK it runs without installing anything, as `"command": "dnx", "args": ["SyncLane.Cli", "--yes", "mcp"]`. It is listed in the MCP Registry as `io.github.ferhatblnk/synclane`, and the "MCP Server" tab of this page gives the settings for VS Code and Visual Studio.
+With the .NET 10 SDK it runs without installing anything, as `"command": "dnx", "args": ["SyncLane.Cli", "--yes", "mcp"]`. It is listed in the MCP Registry as `io.github.synclane-dev/synclane`, and the "MCP Server" tab of this page gives the settings for VS Code and Visual Studio.
 
-It runs on your machine with your own assistant: no AI service is called and no port is opened. The tools work only in the folder the server starts in (or `--folder`), and return what the commands print: structure, never data or credentials. Write a token as `$NAME` in the curl and set the variable in the server's environment, so it never enters the conversation. Setup for several assistants: [docs/ai.md](https://github.com/ferhatblnk/synclane/blob/main/docs/ai.md).
+It runs on your machine with your own assistant: no AI service is called and no port is opened. The tools work only in the folder the server starts in (or `--folder`), and return what the commands print: structure, never data or credentials. Write a token as `$NAME` in the curl and set the variable in the server's environment, so it never enters the conversation. Setup for several assistants: [docs/ai.md](https://github.com/synclane-dev/synclane/blob/main/docs/ai.md).
 
 ## More
 
-- Recipes, credentials and every option: [docs/recipes.md](https://github.com/ferhatblnk/synclane/blob/main/docs/recipes.md)
-- For AI assistants: [llms.txt](https://github.com/ferhatblnk/synclane/blob/main/llms.txt)
-- Error codes `SL6xxx`: [docs/errors.md](https://github.com/ferhatblnk/synclane/blob/main/docs/errors.md#the-synclane-command)
+- Recipes, credentials and every option: [docs/recipes.md](https://github.com/synclane-dev/synclane/blob/main/docs/recipes.md)
+- For AI assistants: [llms.txt](https://github.com/synclane-dev/synclane/blob/main/llms.txt)
+- Error codes `SL6xxx`: [docs/errors.md](https://github.com/synclane-dev/synclane/blob/main/docs/errors.md#the-synclane-command)
 - The library the recipes run in: [SyncLane](https://www.nuget.org/packages/SyncLane)

@@ -44,7 +44,7 @@ LiveCase[] cases =
 ];
 
 var tallies = cases.ToDictionary(found => found.Type, _ => new Tally());
-var userAgent = $"SyncLane-LiveCheck/{typeof(HttpRecipe).Assembly.GetName().Version?.ToString(3)} (+https://github.com/ferhatblnk/synclane)";
+var userAgent = $"SyncLane-LiveCheck/{typeof(HttpRecipe).Assembly.GetName().Version?.ToString(3)} (+https://github.com/synclane-dev/synclane)";
 
 var builder = Host.CreateApplicationBuilder(args);
 builder.Logging.SetMinimumLevel(LogLevel.Warning);

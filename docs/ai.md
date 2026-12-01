@@ -9,7 +9,7 @@ The assistant runs where it already runs, with your own account. SyncLane calls 
 
 ## Setting it up
 
-`synclane mcp` is listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.ferhatblnk/synclane`, and on nuget.org among [MCP servers](https://www.nuget.org/packages?packagetype=mcpserver), whose page for `SyncLane.Cli` gives the settings for VS Code and Visual Studio. With the .NET 10 SDK nothing needs installing: `dnx` fetches the package when the assistant starts it.
+`synclane mcp` is listed in the [MCP Registry](https://registry.modelcontextprotocol.io/) as `io.github.synclane-dev/synclane`, and on nuget.org among [MCP servers](https://www.nuget.org/packages?packagetype=mcpserver), whose page for `SyncLane.Cli` gives the settings for VS Code and Visual Studio. With the .NET 10 SDK nothing needs installing: `dnx` fetches the package when the assistant starts it.
 
 ```json
 {

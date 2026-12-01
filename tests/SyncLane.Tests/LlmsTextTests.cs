@@ -10,7 +10,7 @@ namespace SyncLane.Tests;
 /// </summary>
 public partial class LlmsTextTests
 {
-    private const string Raw = "https://raw.githubusercontent.com/ferhatblnk/synclane/main/";
+    private const string Raw = "https://raw.githubusercontent.com/synclane-dev/synclane/main/";
 
     [Fact]
     public void The_full_text_is_every_page_the_short_one_links_to()
@@ -68,6 +68,6 @@ public partial class LlmsTextTests
         throw new DirectoryNotFoundException(AppContext.BaseDirectory);
     }
 
-    [GeneratedRegex(@"\]\(https://raw\.githubusercontent\.com/ferhatblnk/synclane/main/([^)\s#]+)\)")]
+    [GeneratedRegex(@"\]\(https://raw\.githubusercontent\.com/synclane-dev/synclane/main/([^)\s#]+)\)")]
     private static partial Regex Link();
 }
