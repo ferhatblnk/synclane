@@ -198,6 +198,29 @@ jobs:
             exit 1
           fi
 
+  mcp-container:
+    name: MCP server in a container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # MCP directories build the Dockerfile and list the server's tools; this does the same, so a change that breaks
+      # the image is seen here first.
+      - name: Build the image
+        run: docker build -t synclane-mcp .
+
+      - name: The server answers and lists its tools
+        run: |
+          {
+            echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+            echo '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+            echo '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+            sleep 5
+          } | docker run -i --rm synclane-mcp > answers.jsonl
+          jq -e 'select(.id == 2) | .result.tools | map(.name) | index("synclane_init") != null' answers.jsonl
+
   sign-off:
     name: Signed off (DCO)
     if: github.event_name == 'pull_request'

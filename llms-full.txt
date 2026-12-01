@@ -1657,7 +1657,9 @@ The assistant runs where it already runs, with your own account. SyncLane calls 
 }
 ```
 
-Name a version, as in `"SyncLane.Cli@0.11.0"`, to keep every machine on the same one. To have the command in your terminal as well, install it once instead:
+Name a version, as in `"SyncLane.Cli@0.11.0"`, to keep every machine on the same one. Without the .NET SDK, run it in Docker from the repository's `Dockerfile`: build it once with `docker build -t synclane-mcp https://github.com/synclane-dev/synclane.git`, then use `"command": "docker", "args": ["run", "-i", "--rm", "-v", "${PWD}:/recipes", "synclane-mcp"]`; the recipes are read and written in the folder mounted at `/recipes`.
+
+To have the command in your terminal as well, install it once instead:
 
 ```bash
 dotnet tool install --global SyncLane.Cli
