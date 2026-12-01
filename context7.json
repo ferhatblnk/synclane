@@ -1,10 +1,28 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/ferhatblnk/synclane",
+  "public_key": "pk_xddl0BKwZiRAiOZDduZld",
   "projectTitle": "SyncLane for .NET",
   "description": "A .NET library that runs sync jobs against other people's APIs from one PostgreSQL table: history loaded in slices, periodic refreshes, a cursor saved after every page, retries and leases, rate limits shared across instances, a monitor over HTTP, and declarative HTTP recipes written from a curl.",
-  "folders": ["docs", "samples", "src/SyncLane.Cli", "src/SyncLane.AspNetCore", "schemas"],
-  "excludeFolders": ["bin", "obj", "private", "tests"],
-  "excludeFiles": ["CHANGELOG.md", "llms-full.txt", "schema.sql", "THIRD-PARTY-NOTICES.txt"],
+  "folders": [
+    "docs",
+    "samples",
+    "src/SyncLane.Cli",
+    "src/SyncLane.AspNetCore",
+    "schemas"
+  ],
+  "excludeFolders": [
+    "bin",
+    "obj",
+    "private",
+    "tests"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "llms-full.txt",
+    "schema.sql",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
   "rules": [
     "To add SyncLane to an application, follow docs/integrating.md in order: inventory, questions, decisions, then each step with its check.",
     "Writes to your own tables must be upserts: a page runs at least once and may run again after a crash.",
