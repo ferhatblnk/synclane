@@ -3,7 +3,7 @@
   "name": "io.github.synclane-dev/synclane",
   "title": "SyncLane",
   "description": "Turns a working curl into a SyncLane sync recipe for .NET and tests it for two pages, no database.",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "websiteUrl": "https://github.com/synclane-dev/synclane/blob/main/docs/ai.md",
   "repository": {
     "url": "https://github.com/synclane-dev/synclane",
@@ -15,7 +15,7 @@
       "registryType": "nuget",
       "registryBaseUrl": "https://api.nuget.org/v3/index.json",
       "identifier": "SyncLane.Cli",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "transport": {
         "type": "stdio"
       },

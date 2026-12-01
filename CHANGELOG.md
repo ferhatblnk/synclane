@@ -4,17 +4,21 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-01
+
+SyncLane moved to its own organization, [synclane-dev](https://github.com/synclane-dev), and its documentation is a website. Nothing changes in what the packages do: the packages, their names and their owner on nuget.org are the same.
+
 ### Added
 
-- The documentation is a website, [synclane-dev.github.io/synclane](https://synclane-dev.github.io/synclane/), published from main with every change, with `llms.txt` and `llms-full.txt` at its root, so search engines and assistants that search the web find it.
+- The documentation is a website, [synclane-dev.github.io/synclane](https://synclane-dev.github.io/synclane/), published from main with every change, with `llms.txt` and `llms-full.txt` at its root, so search engines and assistants that search the web find it (#83, #84).
 
 ### Changed
 
-- The repository moved to the `synclane-dev` organization: [github.com/synclane-dev/synclane](https://github.com/synclane-dev/synclane). GitHub sends the old addresses there, including the `$schema` of recipes written before. The packages, their names and their owner on nuget.org are the same. `synclane init` writes the new address, the packages link to it, and `synclane mcp` is listed in the MCP Registry as `io.github.synclane-dev/synclane`; the entry under the old name stays until it is marked deprecated.
+- The repository moved to the `synclane-dev` organization: [github.com/synclane-dev/synclane](https://github.com/synclane-dev/synclane). GitHub sends the old addresses there, including the `$schema` of recipes written before. The packages, their names and their owner on nuget.org are the same. `synclane init` writes the new address, the packages link to it, and `synclane mcp` is listed in the MCP Registry as `io.github.synclane-dev/synclane`; the entry under the old name stays until it is marked deprecated (#85).
 
 ### Fixed
 
-- The MCP Registry refused `synclane mcp` 0.12.0: `.mcp/server.json` named nuget.org as `https://api.nuget.org`, and the registry takes only the service index, `https://api.nuget.org/v3/index.json`. Listing it now runs as a workflow of its own, "MCP Registry", which the release calls and which can be run again by hand, so a fix does not need a new version.
+- The MCP Registry refused `synclane mcp` 0.12.0: `.mcp/server.json` named nuget.org as `https://api.nuget.org`, and the registry takes only the service index, `https://api.nuget.org/v3/index.json`. Listing it now runs as a workflow of its own, "MCP Registry", which the release calls and which can be run again by hand, so a fix does not need a new version (#82).
 
 ## [0.12.0] - 2026-12-01
 
