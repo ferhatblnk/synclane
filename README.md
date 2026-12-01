@@ -166,6 +166,8 @@ Every operator call is logged with who and why, and is also on HTTP with `SyncLa
 
 ## Read on
 
+The same pages, as a website: [ferhatblnk.github.io/synclane](https://ferhatblnk.github.io/synclane/).
+
 | | |
 | --- | --- |
 | [Integrating](docs/integrating.md) | Adding SyncLane to an existing application from A to Z, written so you can hand it to an AI assistant |

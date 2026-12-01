@@ -1,0 +1,18 @@
+title: SyncLane
+description: Sync jobs against other people's APIs, from one PostgreSQL table you own. A .NET library.
+url: https://ferhatblnk.github.io
+baseurl: /synclane
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+  - jekyll-seo-tag
+  - jekyll-sitemap
+relative_links:
+  enabled: true
+  collections: false
+github:
+  repository_url: https://github.com/ferhatblnk/synclane
