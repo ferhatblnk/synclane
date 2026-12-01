@@ -23,23 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Only the pages a reader needs. Each Markdown page is wrapped in raw tags: the pages show placeholders such as
-      # {{owner.region}}, which Jekyll would otherwise take for its own template language and drop.
+      # Which pages, and why each is wrapped in raw tags, is in the script.
       - name: Gather the pages
-        run: |
-          mkdir -p site
-          cp -r docs schemas assets site/
-          cp README.md ARCHITECTURE.md CHANGELOG.md SECURITY.md llms.txt llms-full.txt .github/pages/_config.yml site/
-          for package in SyncLane.Cli SyncLane.AspNetCore; do
-            mkdir -p "site/src/$package"
-            cp "src/$package/README.md" "site/src/$package/"
-          done
-          rm -f site/docs/schema.sql
-          # The raw tag would hide each page's first heading, which names it, so the title is written first.
-          find site -name '*.md' | while read -r page; do
-            title=$(grep -m1 '^# ' "$page" | sed 's/^# //; s/\\/\\\\/g; s/"/\\"/g')
-            { printf -- '---\ntitle: "%s"\n---\n{%% raw %%}\n' "$title"; cat "$page"; printf '\n{%% endraw %%}\n'; } > "$page.tmp" && mv "$page.tmp" "$page"
-          done
+        run: python3 .github/pages/gather.py . site
 
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
