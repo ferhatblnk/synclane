@@ -2,7 +2,7 @@
 
 > SyncLane is a .NET library that runs sync jobs against other people's APIs from one PostgreSQL table: it plans what each connected account needs (history in slices, then periodic refreshes), runs it page by page with leases and retries, keeps to each API's rate limit across every instance, and saves a cursor after every page so nothing is lost on a crash. Instead of a hand-written handler, a job can run a recipe: a JSON file (`.jsonc`) that says how to read one API resource, page by page, into a destination.
 
-Every page listed under Docs and Running it, in one file: [llms-full.txt](https://raw.githubusercontent.com/ferhatblnk/synclane/main/llms-full.txt).
+Every page listed under Docs and Running it, in one file: [llms-full.txt](https://raw.githubusercontent.com/ferhatblnk/synclane/main/llms-full.txt). The same pages as a website: https://ferhatblnk.github.io/synclane/, with this file at https://ferhatblnk.github.io/synclane/llms.txt.
 
 Notes for writing recipes:
 

@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- The documentation is a website, [ferhatblnk.github.io/synclane](https://ferhatblnk.github.io/synclane/), published from main with every change, with `llms.txt` and `llms-full.txt` at its root, so search engines and assistants that search the web find it.
+
 ### Fixed
 
 - The MCP Registry refused `synclane mcp` 0.12.0: `.mcp/server.json` named nuget.org as `https://api.nuget.org`, and the registry takes only the service index, `https://api.nuget.org/v3/index.json`. Listing it now runs as a workflow of its own, "MCP Registry", which the release calls and which can be run again by hand, so a fix does not need a new version.
