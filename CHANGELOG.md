@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- A `Dockerfile` at the root of the repository runs `synclane mcp` in a container, built from the source, for MCP directories that build and run servers to list their tools, and for anyone without the .NET SDK. See [Writing recipes with an AI assistant](docs/ai.md).
+
 ## [0.12.1] - 2026-12-01
 
 SyncLane moved to its own organization, [synclane-dev](https://github.com/synclane-dev), and its documentation is a website. Nothing changes in what the packages do: the packages, their names and their owner on nuget.org are the same.
