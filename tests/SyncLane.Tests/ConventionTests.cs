@@ -49,6 +49,26 @@ public partial class ConventionTests
     }
 
     [Fact]
+    public void The_MCP_server_entry_describes_the_command_package_of_this_version()
+    {
+        var version = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props"))
+            .Descendants("Version").Single().Value;
+        using var entry = System.Text.Json.JsonDocument.Parse(
+            File.ReadAllText(Path.Combine(Root, "src", "SyncLane.Cli", ".mcp", "server.json")));
+        var server = entry.RootElement;
+        var package = server.GetProperty("packages")[0];
+        var name = server.GetProperty("name").GetString()!;
+        var readme = File.ReadAllText(Path.Combine(Root, "src", "SyncLane.Cli", "README.md"));
+
+        Assert.True(server.GetProperty("version").GetString() == version && package.GetProperty("version").GetString() == version,
+            $"src/SyncLane.Cli/.mcp/server.json must name version {version}, at the top and in its package, as Directory.Build.props does.");
+        Assert.Equal("SyncLane.Cli", package.GetProperty("identifier").GetString());
+        Assert.InRange(server.GetProperty("description").GetString()!.Length, 1, 100);
+        Assert.True(Regex.IsMatch(readme, $@"mcp-name: {Regex.Escape(name)}(\s|-->|<)"),
+            $"The MCP Registry accepts the package only when its readme says 'mcp-name: {name}'.");
+    }
+
+    [Fact]
     public void Error_codes_are_unique_and_follow_the_numbering()
     {
         var values = Codes.Select(code => (string)code.GetRawConstantValue()!).ToList();

@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [Unreleased]
 
+### Added
+
+- `synclane mcp` can be found where assistants and editors look for MCP servers. `SyncLane.Cli` is now also an MCP server package (`PackageType` `McpServer`, with `.mcp/server.json`), so nuget.org lists it among MCP servers and gives its settings for VS Code and Visual Studio, and every release lists it in the MCP Registry as `io.github.ferhatblnk/synclane`. With the .NET 10 SDK it runs without installing: `dnx SyncLane.Cli --yes mcp`. `dotnet tool install` works as before. See [Writing recipes with an AI assistant](docs/ai.md) and D77.
+
 ## [0.11.0] - 2026-11-24
 
 Sending data out: a job can carry what it must send, a newer request for a key can take the place of the one that is there, and a job whose work was done some other way can be closed without a run. Migration 17 adds one column to `jobs`.
