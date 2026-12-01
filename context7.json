@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "SyncLane for .NET",
+  "description": "A .NET library that runs sync jobs against other people's APIs from one PostgreSQL table: history loaded in slices, periodic refreshes, a cursor saved after every page, retries and leases, rate limits shared across instances, a monitor over HTTP, and declarative HTTP recipes written from a curl.",
+  "folders": ["docs", "samples", "src/SyncLane.Cli", "src/SyncLane.AspNetCore", "schemas"],
+  "excludeFolders": ["bin", "obj", "private", "tests"],
+  "excludeFiles": ["CHANGELOG.md", "llms-full.txt", "schema.sql", "THIRD-PARTY-NOTICES.txt"],
+  "rules": [
+    "To add SyncLane to an application, follow docs/integrating.md in order: inventory, questions, decisions, then each step with its check.",
+    "Writes to your own tables must be upserts: a page runs at least once and may run again after a crash.",
+    "Return one page per RunPageAsync call with the next cursor; never loop over every page inside one call.",
+    "A recipe never holds a credential: it names one, and the application's ICredentialStore supplies the value.",
+    "Leave RunWorkers and RunPlanner out of settings; switch an application's workers, planner and listening from the monitor (SetSwitchAsync, SetListeningAsync).",
+    "Set SyncLane:Application to a short name of the application's own, and start every new queue name with it.",
+    "Never rename a queue, job type or owner key that already runs: a new name loads the history again.",
+    "Draw a token from the same rate budget everywhere an API is called, the web process included.",
+    "Expected failures come back as a failed SyncResult with an SL code; read Errors instead of catching exceptions.",
+    "Use synclane init to write a recipe from a curl that works, and synclane test to run it for two pages without a database."
+  ]
+}

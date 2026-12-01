@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ### Added
 
+- `llms-full.txt`: every page `llms.txt` links to, in one file, for an assistant that reads one URL instead of following links. It is generated from the pages, and a test fails when it is out of date. `context7.json` tells [Context7](https://context7.com/), which serves library documentation to coding assistants, which folders to read and which rules to give an assistant that uses SyncLane, under the name "SyncLane for .NET".
+
 - `synclane mcp` can be found where assistants and editors look for MCP servers. `SyncLane.Cli` is now also an MCP server package (`PackageType` `McpServer`, with `.mcp/server.json`), so nuget.org lists it among MCP servers and gives its settings for VS Code and Visual Studio, and every release lists it in the MCP Registry as `io.github.ferhatblnk/synclane`. With the .NET 10 SDK it runs without installing: `dnx SyncLane.Cli --yes mcp`. `dotnet tool install` works as before. See [Writing recipes with an AI assistant](docs/ai.md) and D77.
 
 ## [0.11.0] - 2026-11-24

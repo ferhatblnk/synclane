@@ -2,7 +2,7 @@
 
 An AI assistant can write a recipe for you from a curl that works. SyncLane gives it two things:
 
-- **[`llms.txt`](../llms.txt)**, at the root of the repository: a short summary and links to the recipe guide, the JSON Schema and the error catalog, in the format assistants read. Point any assistant at it.
+- **[`llms.txt`](../llms.txt)**, at the root of the repository: a short summary and links to the recipe guide, the JSON Schema and the error catalog, in the format assistants read. Point any assistant at it, or at [`llms-full.txt`](../llms-full.txt), every page it links to in one file. Assistants that read documentation through [Context7](https://context7.com/) find the same pages as "SyncLane for .NET".
 - **`synclane mcp`**: the `synclane` command as tools the assistant can call, over the [Model Context Protocol](https://modelcontextprotocol.io/). The assistant drafts a recipe from your curl, checks it, and runs it for two pages, then fixes what the results say.
 
 The assistant runs where it already runs, with your own account. SyncLane calls no AI service, needs no key of ours and opens no port: the assistant starts `synclane mcp` on your machine and talks to it over standard input and output.
