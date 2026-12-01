@@ -20,6 +20,8 @@ Run the PostgreSQL tests before calling any change to storage, running or the pu
 
 `src/SyncLane.Cli/.mcp/server.json` names the version twice, as the MCP Registry needs it. When `Directory.Build.props` changes version, change both; `ConventionTests` fails until you do.
 
+`llms-full.txt` is generated from the pages `llms.txt` links to. After changing one of them, run `SYNCLANE_WRITE_LLMS=1 dotnet test --filter "FullyQualifiedName~LlmsTextTests"`; `LlmsTextTests` fails until you do. `context7.json` tells Context7 which folders to read and the rules it gives assistants; keep its rules true when the API changes.
+
 `schemas/recipe.schema.json` is generated from the recipe types and their XML comments. After changing a recipe type or its comments, run `SYNCLANE_WRITE_SCHEMA=1 dotnet test --filter "FullyQualifiedName~RecipeSchemaTests"` and build again; `RecipeSchemaTests` fails until you do.
 
 ## Layout
